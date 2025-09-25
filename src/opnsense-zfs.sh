@@ -1620,7 +1620,7 @@ dialog_zpool_name()
 ############################################################ MAIN
 
 #
-# OPNsense memory check
+# Bentara memory check
 #
 . /usr/libexec/bsdinstall/opnsense.subr || exit 1
 

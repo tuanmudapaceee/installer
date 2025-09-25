@@ -1,4 +1,4 @@
-OPNsense installer
+Bentara installer
 ==================
 
 A scriptable replacement for bsdinstaller based on bsdinstall using
