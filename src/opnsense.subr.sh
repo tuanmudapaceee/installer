@@ -30,7 +30,7 @@ SIZE_MIN=$((4 * 1024 * 1024 * 1024))
 SIZE_SWAP=$((8 * 1024 * 1024 * 1024))
 SIZE_SWAPMIN=$((30 * 1024 * 1024 * 1024))
 
-OPNSENSE_IMPORTER="/usr/local/sbin/opnsense-importer"
+BENTARA_IMPORTER="/usr/local/sbin/opnsense-importer"
 
 opnsense_check_memory()
 {
@@ -54,8 +54,8 @@ and is generally advised for good operation." 0 0; then
 
 opnsense_load_disks()
 {
-	OPNSENSE_SDISKS=
-	OPNSENSE_DISKS=
+	BENTARA_SDISKS=
+	BENTARA_DISKS=
 
 	for DEVICE in $(find /dev -d 1 \! -type d); do
 		DEVICE=${DEVICE##/dev/}
@@ -75,36 +75,36 @@ opnsense_load_disks()
 			NAME=$(dmesg | grep "^${DEVICE}:" | head -n 1 | cut -d ' ' -f2- | tr -d '<' | cut -d '>' -f1 | tr -cd "[:alnum:][:space:]")
 			eval export ${DEVICE}_name='${NAME:-Unknown disk}'
 
-			OPNSENSE_DISKS="${OPNSENSE_DISKS} ${DEVICE}"
+			BENTARA_DISKS="${BENTARA_DISKS} ${DEVICE}"
 		fi
 	done
 
-	for DISK in ${OPNSENSE_DISKS}; do
+	for DISK in ${BENTARA_DISKS}; do
 		eval SIZE="\$${DISK}_size"
 		eval NAME="\$${DISK}_name"
-		OPNSENSE_SDISKS="${OPNSENSE_SDISKS}\"${DISK}\" \"<${NAME}> ($((SIZE / 1024 /1024 / 1024))GB)\"
+		BENTARA_SDISKS="${BENTARA_SDISKS}\"${DISK}\" \"<${NAME}> ($((SIZE / 1024 /1024 / 1024))GB)\"
 "
 	done
 
-	export OPNSENSE_SDISKS # disk menu
-	export OPNSENSE_DISKS # raw disks
+	export BENTARA_SDISKS # disk menu
+	export BENTARA_DISKS # raw disks
 
-	OPNSENSE_SPOOLS=
-	OPNSENSE_POOLS=
+	BENTARA_SPOOLS=
+	BENTARA_POOLS=
 
-	ZFSPOOLS=$(${OPNSENSE_IMPORTER} -z | tr ' ' ',')
+	ZFSPOOLS=$(${BENTARA_IMPORTER} -z | tr ' ' ',')
 
 	for ZFSPOOL in ${ZFSPOOLS}; do
 		ZFSNAME=$(echo ${ZFSPOOL} | awk -F, '{ print $1 }')
 		ZFSGUID=$(echo ${ZFSPOOL} | awk -F, '{ print $2 }')
 		ZFSSIZE=$(echo ${ZFSPOOL} | awk -F, '{ print $3 }')
-		OPNSENSE_POOLS="${OPNSENSE_POOLS} ${ZFSNAME}"
-		OPNSENSE_SPOOLS="${OPNSENSE_SPOOLS}\"${ZFSNAME}\" \"<${ZFSGUID}> (${ZFSSIZE})\"
+		BENTARA_POOLS="${BENTARA_POOLS} ${ZFSNAME}"
+		BENTARA_SPOOLS="${BENTARA_SPOOLS}\"${ZFSNAME}\" \"<${ZFSGUID}> (${ZFSSIZE})\"
 "
 	done
 
-	export OPNSENSE_SPOOLS # zfs pool menu
-	export OPNSENSE_POOLS # raw zfs pools
+	export BENTARA_SPOOLS # zfs pool menu
+	export BENTARA_POOLS # raw zfs pools
 }
 
 opnsense_info()

@@ -37,10 +37,10 @@ opnsense_check_memory UFS
 
 opnsense_load_disks
 
-[ -z "${OPNSENSE_SDISKS}" ] && fatal "No suitable disks found in the system"
+[ -z "${BENTARA_SDISKS}" ] && fatal "No suitable disks found in the system"
 
 exec 3>&1
-DISK=`echo ${OPNSENSE_SDISKS} | xargs dialog --backtitle "Bentara Installer" \
+DISK=`echo ${BENTARA_SDISKS} | xargs dialog --backtitle "Bentara Installer" \
 	--title "UFS Configuration" --cancel-label "Cancel" \
 	--menu "Please select a disk to continue." \
 	0 0 0 2>&1 1>&3` || exit 1

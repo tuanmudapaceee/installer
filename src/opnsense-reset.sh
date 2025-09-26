@@ -33,10 +33,10 @@ PASS2=$(mktemp /tmp/passwd.XXXXXX)
 PASSIN=
 PASSOK=
 
-[ -z "${OPNSENSE_SDISKS}${OPNSENSE_SPOOLS}" ] && opnsense_fatal "Reset Password" "No suitable disks found in the system"
+[ -z "${BENTARA_SDISKS}${BENTARA_SPOOLS}" ] && opnsense_fatal "Reset Password" "No suitable disks found in the system"
 
 exec 3>&1
-DISK=`echo ${OPNSENSE_SDISKS} ${OPNSENSE_SPOOLS} | xargs dialog --backtitle "Bentara Installer" \
+DISK=`echo ${BENTARA_SDISKS} ${BENTARA_SPOOLS} | xargs dialog --backtitle "Bentara Installer" \
 	--title "Reset Password" --cancel-label "Cancel" \
 	--menu "Please select a disk to continue." \
 	0 0 0 2>&1 1>&3` || exit 1
@@ -61,7 +61,7 @@ while [ -z "${PASSOK}" ]; do
 done
 
 if diff -q ${PASS1} ${PASS2}; then
-	if (cat ${PASS1}; echo) | ${OPNSENSE_IMPORTER} -p ${DISK} 2>&1; then
+	if (cat ${PASS1}; echo) | ${BENTARA_IMPORTER} -p ${DISK} 2>&1; then
 		opnsense_info "Reset Password" "Password reset completed"
 	else
 		opnsense_fatal "Reset Password" "Password reset failed"
